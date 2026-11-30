@@ -110,7 +110,7 @@
   .prehled thead tr{display:flex;gap:6px 14px;padding-bottom:8px;font-size:12.5px;color:var(--s)}
   .prehled th{text-align:left;font-weight:600;padding:0}
   .prehled thead th:last-child{margin-left:auto}
-  .prehled tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:baseline;padding:7px 0;border-top:1px solid var(--r)}
+  .prehled tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:baseline;padding:5px 0;border-top:1px solid var(--r)}
   .prehled td{display:block;padding:0}
   .prehled td:first-child{grid-column:1;font-weight:600}
   .prehled td:first-child a{text-decoration-thickness:1px;text-decoration-color:var(--r)}
@@ -229,7 +229,7 @@
     </div>
     <section class="prehled" id="projekty">
       <h2 class="roztazene">Projekty</h2>
-      <p class="uvod">Projektů mám víc, tohle je devět nejzajímavějších. Postup, který za nimi stojí, je popsaný níž v&nbsp;části <a href="#metoda">Jak pracuju</a>.</p>
+      <p class="uvod">Projektů mám víc, tohle je deset nejzajímavějších. Postup, který za nimi stojí, je popsaný níž v&nbsp;části <a href="#metoda">Jak pracuju</a>.</p>
       <p class="stitek">Přehled</p>
       <div class="tab-obal">
       <table>
@@ -241,6 +241,7 @@
         <tr><td><a href="#obsah">Sociální sítě pro tiskárnu a&nbsp;areál</a></td><td class="skryt">tiskárna, areál s&nbsp;pronájmy</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
         <tr><td><a href="#dilna">3D modely pro šperky a&nbsp;3D tisk</a></td><td class="skryt">šperky, reklamní předměty</td><td class="stav prubezne"><i class="ctverec"></i>Zakázky</td></tr>
         <tr><td><a href="#atrostars">Web šperkařské značky atrostars</a></td><td class="skryt">značka stříbrných šperků</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
+        <tr><td><a href="#jihokamen">Web kamenictví Jihokámen</a></td><td class="skryt">kamenictví, Písek</td><td class="stav prubezne"><i class="ctverec"></i>Zakázka přijatá</td></tr>
         <tr><td><a href="#harmonogramy">Harmonogramy a&nbsp;cenové analýzy staveb</a></td><td class="skryt">stavební firmy</td><td class="stav predano"><i class="ctverec"></i>Předáno</td></tr>
         <tr><td><a href="#hermes">Hermes Agent</a></td><td class="skryt">pro mě</td><td class="stav bezi"><i class="ctverec"></i>Běží přes Telegram</td></tr>
         <tr><td><a href="#svacina">SVAČINA: hra z&nbsp;jednoho promptu</a></td><td class="skryt">soutěž firmy profiq</td><td class="stav predano"><i class="ctverec"></i>Odevzdáno</td></tr>
@@ -366,6 +367,25 @@
     <aside class="p-bok">
       <p class="stack">Statické HTML, CSS a&nbsp;JavaScript · Decap CMS · Vercel · three.js · bezpečnostní hlavičky</p>
       <p class="odkazy"><a href="https://atrostars.com">atrostars.com</a></p>
+    </aside>
+  </article>
+  <article class="projekt" id="jihokamen">
+    <header class="p-hlava">
+      <p class="p-stav prubezne"><i class="ctverec"></i>Rozpracováno · zakázka přijatá</p>
+      <h3 class="roztazene">Web kamenictví Jihokámen</h3>
+      <p class="pro">kamenictví v&nbsp;Písku, výrobní družstvo založené roku 1952</p>
+    </header>
+    <figure class="p-obr"><img src="obrazky/jihokamen.jpg" width="1200" height="800" alt="Úvod návrhu webu Jihokámen: velké logo JK jako okno, ve kterém je fotka kamenných desek na dvoře provozovny"></figure>
+    <div class="p-text">
+      <p class="co">Nový web a&nbsp;značka pro kamenictví, které vyrábí kuchyňské desky, krby, obklady i&nbsp;hroby. Logo a&nbsp;identitu navrhl kolega, já dělám web. Začalo to rozborem současného webu a&nbsp;Instagramu firmy, pak přišel návrh webu a&nbsp;cenová nabídka.</p>
+      <p class="proc"><b>Stav:</b> v&nbsp;listopadu klient zakázku přijal. Do poloviny prosince se s&nbsp;firmou sejdeme a&nbsp;doladíme, co zbývá. Zatím existuje jen náhled, na webové adrese firmy pořád běží její starý web.</p>
+      <p class="proc">Návrh prošel <b>13 verzemi za dva dny</b>. Každá je uložená zvlášť, takže se dá kdykoli vrátit o&nbsp;krok zpět. V&nbsp;úvodu návštěvník rolováním proletí logem JK až do fotky dvora s&nbsp;kamennými deskami. Kliknutí na kámen otevře jeho detail s&nbsp;cenou a&nbsp;úpravami hran. Fotky jsou černobílé a&nbsp;po kliknutí se zvětší a&nbsp;zbarví. Kdo má v&nbsp;systému zapnuté omezení pohybu, dostane stránku bez animací.</p>
+      <p class="proc">Skoro všechny fotky jsou skutečné, od firmy. Jediný AI obrázek je v&nbsp;pásu o&nbsp;lomu, protože skutečná fotka lomu zatím chybí. Má štítek, že jde o&nbsp;ilustraci.</p>
+      <p class="proc">Rozbor mimo jiné ukázal, že videa mají na Instagramu firmy v&nbsp;průměru čtyřikrát víc lajků než grafiky a&nbsp;že web uvádí jiný rok založení než současné logo.</p>
+    </div>
+    <aside class="p-bok">
+      <p class="stack">Statické HTML, CSS a&nbsp;JavaScript · logo převedené z&nbsp;PDF do SVG · Python skládá stránku · náhled na Railway</p>
+      <p class="odkazy"><span class="privat">náhled ukážu na požádání</span></p>
     </aside>
   </article>
   <article class="projekt" id="harmonogramy">

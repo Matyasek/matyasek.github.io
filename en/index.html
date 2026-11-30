@@ -110,7 +110,7 @@
   .prehled thead tr{display:flex;gap:6px 14px;padding-bottom:8px;font-size:12.5px;color:var(--s)}
   .prehled th{text-align:left;font-weight:600;padding:0}
   .prehled thead th:last-child{margin-left:auto}
-  .prehled tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:baseline;padding:7px 0;border-top:1px solid var(--r)}
+  .prehled tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:baseline;padding:5px 0;border-top:1px solid var(--r)}
   .prehled td{display:block;padding:0}
   .prehled td:first-child{grid-column:1;font-weight:600}
   .prehled td:first-child a{text-decoration-thickness:1px;text-decoration-color:var(--r)}
@@ -229,7 +229,7 @@
     </div>
     <section class="prehled" id="projekty">
       <h2 class="roztazene">Projects</h2>
-      <p class="uvod">I have more projects; these are the nine most interesting ones. The process behind them is described below in <a href="#metoda">How I work</a>.</p>
+      <p class="uvod">I have more projects; these are the ten most interesting ones. The process behind them is described below in <a href="#metoda">How I work</a>.</p>
       <p class="stitek">Overview</p>
       <div class="tab-obal">
       <table>
@@ -241,6 +241,7 @@
         <tr><td><a href="#obsah">Social media for a print shop and a studio complex</a></td><td class="skryt">print shop, rental complex</td><td class="stav bezi"><i class="ctverec"></i>Live</td></tr>
         <tr><td><a href="#dilna">3D models for jewellery and 3D printing</a></td><td class="skryt">jewellery, promotional items</td><td class="stav prubezne"><i class="ctverec"></i>Client work</td></tr>
         <tr><td><a href="#atrostars">Website for the atrostars jewellery brand</a></td><td class="skryt">silver jewellery brand</td><td class="stav bezi"><i class="ctverec"></i>Live</td></tr>
+        <tr><td><a href="#jihokamen">Website for the Jihokámen stonemasonry</a></td><td class="skryt">stonemasonry, Písek</td><td class="stav prubezne"><i class="ctverec"></i>Offer accepted</td></tr>
         <tr><td><a href="#harmonogramy">Construction schedules and cost analyses</a></td><td class="skryt">construction companies</td><td class="stav predano"><i class="ctverec"></i>Delivered</td></tr>
         <tr><td><a href="#hermes">Hermes Agent</a></td><td class="skryt">for me</td><td class="stav bezi"><i class="ctverec"></i>Running via Telegram</td></tr>
         <tr><td><a href="#svacina">SVAČINA: a game from a single prompt</a></td><td class="skryt">a contest by profiq</td><td class="stav predano"><i class="ctverec"></i>Submitted</td></tr>
@@ -366,6 +367,25 @@
     <aside class="p-bok">
       <p class="stack">Static HTML, CSS and JavaScript · Decap CMS · Vercel · three.js · security headers</p>
       <p class="odkazy"><a href="https://atrostars.com">atrostars.com</a></p>
+    </aside>
+  </article>
+  <article class="projekt" id="jihokamen">
+    <header class="p-hlava">
+      <p class="p-stav prubezne"><i class="ctverec"></i>In progress · offer accepted</p>
+      <h3 class="roztazene">Website for the Jihokámen stonemasonry</h3>
+      <p class="pro">a stonemasonry in Písek, a cooperative founded in 1952</p>
+    </header>
+    <figure class="p-obr"><img src="../obrazky/jihokamen.jpg" width="1200" height="800" alt="The intro of the Jihokámen website design: a large JK logo as a window showing a photo of stone slabs in the company yard"></figure>
+    <div class="p-text">
+      <p class="co">A new website and brand for a stonemasonry that makes kitchen worktops, fireplaces, cladding and gravestones. A colleague designed the logo and the identity; I build the website. It started with an audit of the company&rsquo;s current website and Instagram, followed by a design for the new website and a price quote.</p>
+      <p class="proc"><b>Status:</b> the client accepted our offer in November. We&rsquo;re meeting the company by mid-December to settle what&rsquo;s left. For now there is only a preview; the company&rsquo;s domain still shows its old website.</p>
+      <p class="proc">The design went through <b>13 versions in two days</b>. Each one is saved separately, so we can always step back. In the intro, the visitor scrolls through the JK logo into a photo of stone slabs in the yard. Clicking a stone opens its detail with the price and edge finishes. The photos are black and white; a click enlarges them and brings back the colour. Anyone who has the reduced-motion setting turned on gets the page without animations.</p>
+      <p class="proc">Almost all photos are real, from the company. The only AI image is in the quarry strip, because a real photo of the quarry is still missing. It is labelled as an illustration.</p>
+      <p class="proc">Among other things, the audit showed that videos on the company&rsquo;s Instagram get on average four times as many likes as graphics, and that the website gives a different founding year than the current logo.</p>
+    </div>
+    <aside class="p-bok">
+      <p class="stack">Static HTML, CSS and JavaScript · logo converted from PDF to SVG · Python assembles the page · preview on Railway</p>
+      <p class="odkazy"><span class="privat">preview on request</span></p>
     </aside>
   </article>
   <article class="projekt" id="harmonogramy">
