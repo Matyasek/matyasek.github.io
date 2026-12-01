@@ -1,6 +1,6 @@
-# matyasek.github.io
+# Portfolio Matyáše Přibyla
 
-Portfolio Matyáše Přibyla — https://matyasek.github.io/
+https://matyas-pribyl-portfolio.up.railway.app/
 
 Tady se needituje. Zdroj je `0_Projects/prihlaska-vibecoder/portfolio-index.html`
-v repu `Matyasek/pact`; web se z něj staví skriptem `postav-web.py` ve stejné složce.
+v repu PACT; web se z něj staví skriptem `postav-web.py` ve stejné složce.
