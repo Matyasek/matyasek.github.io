@@ -32,6 +32,7 @@
     --a:#0A7448;      /* akcent */
     --na:#FFFFFF;     /* text na akcentu */
     --znak:#0A7448;
+    --o:#FF8A3D;      /* oranžová: čtverečky služeb */
     --font:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     --fn:"Unbounded","Onest",-apple-system,"Segoe UI",sans-serif;
     /* stupnice zaoblení */
@@ -87,16 +88,23 @@
   }
   .cv-jazyk{font-size:14px;color:var(--s)}
 
-  /* ---------- přepínač jazyka: visí v rohu i při rolování ---------- */
-  .jazyk{position:fixed;top:14px;right:clamp(12px,3vw,28px);z-index:20;display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-tlacitko);border:1.5px solid var(--r);background:var(--p2);box-shadow:0 6px 20px rgba(20,24,26,.12)}
-  .jazyk a{font:700 13px/1 var(--font);letter-spacing:.08em;text-decoration:none;padding:12px 14px;border-radius:var(--r-tlacitko);min-width:44px;text-align:center}
-  .jazyk a[aria-current="page"]{background:var(--t);color:var(--p)}
+  /* ---------- lišta: jede se stránkou, Napište mi se ukáže, až úvod odroluje ---------- */
+  .jazyk{position:sticky;top:12px;z-index:20;display:flex;justify-content:flex-end;max-width:1240px;margin:0 auto;padding:12px clamp(18px,4.5vw,56px) 0;pointer-events:none}
+  .lista-in{pointer-events:auto;display:flex;align-items:center;gap:2px;background:var(--p2);border:1px solid var(--r);border-radius:var(--r-tlacitko);padding:5px;box-shadow:0 8px 24px rgba(20,24,26,.07)}
+  .lista-in a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;white-space:nowrap;border-radius:var(--r-tlacitko);font-weight:600;font-size:15px;text-decoration:none}
+  .lista-in .jz{font-size:13px;letter-spacing:.08em;color:var(--s)}
+  .lista-in .lista-btn{display:none;background:var(--a);color:var(--na)}
+  .po-uvodu .lista-in .lista-btn{display:inline-flex}
+  @media (hover:hover){
+    .lista-in a:hover{background:var(--p)}
+    .lista-in .lista-btn:hover{background:#085E3A}
+  }
 
   /* ---------- první okno ---------- */
-  .hlavicka{padding-block:clamp(58px,8vh,84px) 40px}
-  .hlavicka .mrizka{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4.5vw,72px);align-items:start}
-  h1{font-size:clamp(40px,5.2vw,70px);line-height:.96;margin-bottom:22px}
-  .teze{font-size:clamp(17px,1.45vw,19px);line-height:1.52;margin-bottom:18px}
+  .hlavicka{padding-block:clamp(12px,3vh,32px) 40px}
+  .hlava{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(40px,6vw,96px);align-items:end}
+  h1{font-size:clamp(46px,7.2vw,104px);line-height:.92;letter-spacing:-.04em}
+  .teze{font-size:clamp(16.5px,1.35vw,18.5px);line-height:1.5;max-width:44ch;margin-bottom:20px}
   .kontakt{margin:0}
   .kontakt a{font-weight:600;font-size:17px}
 
@@ -185,20 +193,35 @@
 
 
   /* ---------- služby v prvním okně ---------- */
-  .role{font-size:clamp(17px,1.5vw,20px);font-weight:600;color:var(--a);margin:0 0 14px}
-  .sluzby-seznam{counter-reset:s;margin:4px 0 8px}
-  .sluzby-seznam li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid var(--r)}
-  .sluzby-seznam li::before{content:counter(s);grid-row:1/span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a);color:var(--na);font-weight:700;font-size:13px}
-  .sluzby-seznam b,.sluzby-seznam span,.sluzby-seznam small{grid-column:2;display:block}
-  .sluzby-seznam b{font-weight:700;font-size:16.5px;line-height:1.3;margin-bottom:3px}
-  .sluzby-seznam span{font-size:14.5px;line-height:1.45;color:var(--s)}
-  .sluzby-seznam small{font-size:13.5px;margin-top:6px;color:var(--s)}
-  .sluzby-seznam small a{color:var(--t)}
-  .prehled-projekty{margin:8px 0 0}
+  .role{font:600 clamp(18px,1.6vw,22px)/1.25 var(--fn);color:var(--a);letter-spacing:-.02em;margin:0 0 12px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r-tlacitko);background:var(--a);color:var(--na);font-weight:700;font-size:16px;line-height:1;text-decoration:none;border:1.5px solid var(--a);transition:background-color .15s}
+  .btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+  .btn.obrys{background:transparent;color:var(--t);border-color:var(--t)}
+  @media (hover:hover){
+    .btn:hover{background:#085E3A}
+    .btn.obrys:hover{background:var(--p2)}
+  }
+
+  /* zelený panel služeb hned pod jménem, každá služba s odkazem na projekt, který ji dokládá */
+  .panel-sluzby{margin-top:clamp(28px,4.5vh,44px);background:var(--a);color:var(--na);border-radius:var(--r-velky);padding:clamp(22px,3.2vw,44px);scroll-margin-top:84px}
+  .panel-sluzby h2{font-weight:700;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;margin-bottom:clamp(14px,2vw,24px)}
+  .sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px)}
+  .sl li{display:grid;align-content:start;grid-template-columns:22px minmax(0,1fr);column-gap:14px;padding:18px 0 20px;border-top:1px solid rgba(255,255,255,.28)}
+  .sl i{width:14px;height:14px;border-radius:3px;background:var(--o);margin-top:7px}
+  .sl h3{font:700 clamp(18px,1.65vw,23px)/1.22 var(--font);letter-spacing:-.01em;margin:0 0 6px}
+  .sl p{grid-column:2;font-size:16px;line-height:1.48;color:#DDF1E6;max-width:52ch;margin:0}
+  .sl .dukaz{margin-top:10px;font-size:14.5px;color:var(--na);display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px}
+  .dukaz .od{display:none}
+  .dukaz a{text-decoration-color:rgba(255,255,255,.55)}
+  .dukaz .st{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:var(--r-tlacitko);background:rgba(0,0,0,.18);font-weight:600;font-size:13px}
+  .dukaz .st::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--na)}
+  @media (hover:hover){ .dukaz a:hover{text-decoration-color:var(--na)} }
+  .prehled-projekty{margin:8px 0 0;scroll-margin-top:84px}
 
   /* ---------- úzké obrazovky ---------- */
   @media (max-width:900px){
-    .hlavicka .mrizka,.projekt,.kurz,.pata .mrizka{grid-template-columns:minmax(0,1fr)}
+    .hlava,.sl,.projekt,.kurz,.pata .mrizka{grid-template-columns:minmax(0,1fr)}
     .p-text{grid-column:1;grid-row:auto}
     .p-hlava{order:1} .p-obr{order:2;max-width:520px} .p-text{order:3;margin-top:22px} .p-bok{order:4;margin-top:6px}
     .pact{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -212,44 +235,55 @@
     .prehled tbody tr{grid-template-columns:minmax(0,1fr)}
     .prehled td.stav{grid-column:1;grid-row:3;margin-top:4px}
   }
-  /* Přepínač jazyka visí při rolování jen tam, kde vedle obsahu zbývá místo. Na užším okně by zakrýval text, proto zůstává nahoře. */
-  @media (max-width:1399px){
-    .jazyk{position:absolute}
-    .hlavicka{padding-top:78px}
+  /* Telefon: menší odstupy v panelu, popisy služeb zůstávají. */
+  @media (max-width:520px){
+    .hlavicka{padding-top:24px}
+    .role{margin-bottom:8px}
+    .teze{margin-bottom:16px}
+    .btn{min-height:46px;padding:0 18px}
+    .panel-sluzby{margin-top:20px;padding:18px 20px 6px}
+    .panel-sluzby h2{margin-bottom:6px}
+    .sl li{padding:10px 0 11px;column-gap:12px}
+    .sl i{width:12px;height:12px;margin-top:5px}
+    .sl h3{margin-bottom:4px}
+    .sl p{font-size:15px}
+    .sl .dukaz{margin-top:4px;font-size:14px;row-gap:0}
+    .lista-in a{padding:0 12px}
+  }
+  @media (max-width:380px){
+    .po-uvodu .lista-in a[href="#sluzby"]{display:none}
   }
   /* Samostatné odkazy na dotyk: aspoň 44 px na výšku. Odkazy uvnitř vět zůstávají řádkové. */
   @media (max-width:900px){
-    .kontakt a,.kurz-radek a,.odkazy a,.cv-odkaz a:not(.cv-tlacitko),.prehled td:first-child a,.pata .kontakty a,.sluzby-seznam small a{display:inline-block;padding-block:11px}
+    .kontakt a,.kurz-radek a,.odkazy a,.cv-odkaz a:not(.cv-tlacitko),.prehled td:first-child a,.pata .kontakty a,.dukaz a{display:inline-block;padding-block:11px}
     .odkazy{gap:0}
     .prehled tbody tr{padding:2px 0 8px}
-    .jazyk a{padding-block:16px}
     .cv-tlacitko{min-height:44px}
   }
 </style>
 </head>
 <body>
-<nav class="jazyk" aria-label="Jazyk / Language"><a href="../" lang="cs">CZ</a><a href="./" lang="en" aria-current="page">EN</a></nav>
+<nav class="jazyk" aria-label="Navigation"><div class="lista-in"><a href="#sluzby">Services</a><a href="#projekty">Projects</a><a class="jz" href="../" lang="cs">CZ</a><a class="lista-btn" href="mailto:matyaspribyll@seznam.cz">Email me</a></div></nav>
 
 <div id="stranka" lang="en">
 <header class="hlavicka">
-  <div class="vnitr mrizka">
-    <div class="h-text">
-      <p class="eyebrow">Portfolio · December 2026 · Prague</p>
+  <div class="vnitr">
+    <div class="hlava">
       <h1 class="roztazene">Matyáš<br>Přibyl</h1>
-      <p class="role">AI agents and automation for companies · Claude Code</p>
-      <p class="teze">I use Claude Code to build apps and automations for real clients: a print shop, a car detailing business, a jewellery brand and construction companies. Not one-off demos, but things that keep running when I&rsquo;m not watching them. They rest on a system I&rsquo;ve built around Claude Code: one workspace, a fixed process for every project, and safeguards that look after security and quality.</p>
-      <p class="kontakt"><a href="mailto:matyaspribyll@seznam.cz">matyaspribyll@seznam.cz</a></p>
-      <p class="cv-odkaz"><a class="cv-tlacitko" href="mailto:matyaspribyll@seznam.cz"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Email me</a><a class="cv-jazyk" href="https://www.linkedin.com/in/matyas-pribyl/">LinkedIn</a></p>
+      <div>
+        <p class="role">AI agents and automation</p>
+        <p class="teze">I use Claude Code to build things that keep running when I&rsquo;m not watching them. Clients include a print shop, a jewellery brand and construction companies.</p>
+        <p class="cta" id="cta-uvod"><a class="btn" href="mailto:matyaspribyll@seznam.cz"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Email me</a><a class="btn obrys" href="https://www.linkedin.com/in/matyas-pribyl/">LinkedIn</a></p>
+      </div>
     </div>
-    <section class="prehled sluzby" id="sluzby">
-      <h2 class="roztazene">How I can help</h2>
-      <p class="uvod">I start with one specific process where the result is easy to see. Each service links to a project or method that backs it up.</p>
-      <ol class="sluzby-seznam">
-        <li><b>Consulting: where AI saves you time</b><span>We go through the work your team repeats by hand. I suggest what can be handed over to AI, what the solution would look like and how you&rsquo;ll tell it paid off.</span><small>Example: <a href="#metoda">my process for every project</a></small></li>
-        <li><b>Claude Code training and mentoring</b><span>I show you and your team how to give Claude Code work, how to set up a workspace with skills and how to add safeguards so nothing goes out unchecked.</span><small>Example: <a href="#metoda">my workspace and safeguards</a></small></li>
-        <li><b>Custom automation and AI agents</b><span>I build a tool or an agent that prepares repetitive work for you: social posts, schedules, overviews or replies to customers. Anything that goes out is approved by a person.</span><small>Example: <a href="#agent">post agent</a> · <a href="#harmonogramy">construction schedules</a></small></li>
-        <li><b>Connecting your tools to Claude</b><span>Using MCP, I connect Claude to the tools you already use, such as a CRM, Notion or a database. People ask about the data in chat and see only what they have permission to see.</span><small>Example: <a href="#obsah">DaVinci Resolve via MCP</a> · <a href="#dilna">Blender via MCP</a></small></li>
-      </ol>
+    <section class="panel-sluzby" id="sluzby" aria-labelledby="sluzby-nadpis">
+      <h2 id="sluzby-nadpis">How I can help</h2>
+      <ul class="sl">
+        <li><i aria-hidden="true"></i><h3>Consulting: where AI saves you time</h3><p>We go through the work your team repeats by hand, and I suggest what to hand over to AI.</p><p class="dukaz">Example:<a href="#metoda">my process for every project</a></p></li>
+        <li><i aria-hidden="true"></i><h3>Coding agent training and mentoring</h3><p>I teach you to give work to agents like Claude Code and to set up safeguards so nothing goes out unchecked.</p><p class="dukaz">Example:<a href="#metoda">my workspace and safeguards</a></p></li>
+        <li><i aria-hidden="true"></i><h3>Custom automation and AI agents</h3><p>An agent prepares social posts, schedules, overviews or replies to customers for you. Anything that goes out is approved by a person.</p><p class="dukaz">Example:<a href="#agent">post agent for a print shop</a><span class="st">running live</span><span class="od"> · </span><a href="#harmonogramy">construction schedules</a></p></li>
+        <li><i aria-hidden="true"></i><h3>Connecting your tools to Claude (MCP)</h3><p>I connect Claude to your CRM, Notion or database. People ask in chat and see only what they have permission to see.</p><p class="dukaz">Example:<a href="#metoda">Claude connected to Notion and Supabase</a><span class="od"> · </span><a href="#obsah">DaVinci Resolve via MCP</a></p></li>
+      </ul>
     </section>
   </div>
 </header>
@@ -572,6 +606,15 @@
 </footer>
 
 </div>
+
+<script>
+  /* tlačítko Napište mi v liště se ukáže, až úvodní tlačítka odrolují */
+  (function () {
+    var cta = document.getElementById("cta-uvod");
+    if (!cta || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (e) { document.body.classList.toggle("po-uvodu", !e[0].isIntersecting); }).observe(cta);
+  })();
+</script>
 
 <script>
   /* starší odkaz ?lang=en vede na samostatnou anglickou stránku en/ */
