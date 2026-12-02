@@ -183,6 +183,19 @@
   .pata .kontakty>span:last-child{color:var(--s);font-size:14px}
   .pata .cv-odkaz{margin:4px 0}
 
+
+  /* ---------- služby v prvním okně ---------- */
+  .role{font-size:clamp(17px,1.5vw,20px);font-weight:600;color:var(--a);margin:0 0 14px}
+  .sluzby-seznam{counter-reset:s;margin:4px 0 8px}
+  .sluzby-seznam li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid var(--r)}
+  .sluzby-seznam li::before{content:counter(s);grid-row:1/span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a);color:var(--na);font-weight:700;font-size:13px}
+  .sluzby-seznam b,.sluzby-seznam span,.sluzby-seznam small{grid-column:2;display:block}
+  .sluzby-seznam b{font-weight:700;font-size:16.5px;line-height:1.3;margin-bottom:3px}
+  .sluzby-seznam span{font-size:14.5px;line-height:1.45;color:var(--s)}
+  .sluzby-seznam small{font-size:13.5px;margin-top:6px;color:var(--s)}
+  .sluzby-seznam small a{color:var(--t)}
+  .prehled-projekty{margin:8px 0 0}
+
   /* ---------- úzké obrazovky ---------- */
   @media (max-width:900px){
     .hlavicka .mrizka,.projekt,.kurz,.pata .mrizka{grid-template-columns:minmax(0,1fr)}
@@ -206,7 +219,7 @@
   }
   /* Samostatné odkazy na dotyk: aspoň 44 px na výšku. Odkazy uvnitř vět zůstávají řádkové. */
   @media (max-width:900px){
-    .kontakt a,.kurz-radek a,.odkazy a,.cv-odkaz a:not(.cv-tlacitko),.prehled td:first-child a,.pata .kontakty a{display:inline-block;padding-block:11px}
+    .kontakt a,.kurz-radek a,.odkazy a,.cv-odkaz a:not(.cv-tlacitko),.prehled td:first-child a,.pata .kontakty a,.sluzby-seznam small a{display:inline-block;padding-block:11px}
     .odkazy{gap:0}
     .prehled tbody tr{padding:2px 0 8px}
     .jazyk a{padding-block:16px}
@@ -221,40 +234,50 @@
 <header class="hlavicka">
   <div class="vnitr mrizka">
     <div class="h-text">
-      <p class="eyebrow">Portfolio · listopad 2026 · Praha</p>
+      <p class="eyebrow">Portfolio · prosinec 2026 · Praha</p>
       <h1 class="roztazene">Matyáš<br>Přibyl</h1>
-      <p class="kurz-radek"><a href="#kurzy">Absolvent Superpower Vibe Coding Summer (Aibility)</a></p>
+      <p class="role">AI agenti a&nbsp;automatizace pro firmy · Claude Code</p>
       <p class="teze">S&nbsp;Claude Code stavím aplikace a&nbsp;automatizace pro skutečné zákazníky: tiskárnu, detailing aut, šperkařskou značku i&nbsp;stavební firmy. Ne dema na jedno předvedení, ale věci, které běží, i&nbsp;když u&nbsp;nich nesedím. Stojí na systému, který jsem si kolem Claude Code postavil: jeden pracovní prostor, pevný postup pro každý projekt a&nbsp;pojistky, které hlídají bezpečnost i&nbsp;kvalitu.</p>
       <p class="kontakt"><a href="mailto:matyaspribyll@seznam.cz">matyaspribyll@seznam.cz</a></p>
-      <p class="cv-odkaz"><a class="cv-tlacitko" href="cv/matyas-pribyl-cv-cz.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Otevřít životopis<small>PDF</small></a><a class="cv-jazyk" href="cv/matyas-pribyl-cv-en.pdf" lang="en">English version</a></p>
+      <p class="cv-odkaz"><a class="cv-tlacitko" href="mailto:matyaspribyll@seznam.cz"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Napište mi</a><a class="cv-jazyk" href="https://www.linkedin.com/in/matyas-pribyl/">LinkedIn</a></p>
     </div>
-    <section class="prehled" id="projekty">
-      <h2 class="roztazene">Projekty</h2>
-      <p class="uvod">Projektů mám víc, tohle je deset nejzajímavějších. Postup, který za nimi stojí, je popsaný níž v&nbsp;části <a href="#metoda">Jak pracuju</a>.</p>
-      <p class="stitek">Přehled</p>
-      <div class="tab-obal">
-      <table>
-      <thead><tr><th>Projekt</th><th class="skryt">Pro koho</th><th>Stav</th></tr></thead>
-      <tbody>
-        <tr><td><a href="#agent">AI agent na posty pro tiskárnu</a></td><td class="skryt">rodinná tiskárna, Praha</td><td class="stav bezi"><i class="ctverec"></i>Běží naostro</td></tr>
-        <tr><td><a href="#tuk">Ťuk: domácí deník přes NFC</a></td><td class="skryt">domácnost</td><td class="stav bezi"><i class="ctverec"></i>Používáme doma</td></tr>
-        <tr><td><a href="#linka">Linka na weby s&nbsp;nezávislým kritikem</a></td><td class="skryt">vlastní projekt</td><td class="stav prubezne"><i class="ctverec"></i>Ve vývoji</td></tr>
-        <tr><td><a href="#obsah">Sociální sítě pro tiskárnu a&nbsp;areál</a></td><td class="skryt">tiskárna, areál s&nbsp;pronájmy</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
-        <tr><td><a href="#dilna">3D modely pro šperky a&nbsp;3D tisk</a></td><td class="skryt">šperky, reklamní předměty</td><td class="stav prubezne"><i class="ctverec"></i>Zakázky</td></tr>
-        <tr><td><a href="#atrostars">Web šperkařské značky atrostars</a></td><td class="skryt">značka stříbrných šperků</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
-        <tr><td><a href="#jihokamen">Web kamenictví Jihokámen</a></td><td class="skryt">kamenictví, Písek</td><td class="stav prubezne"><i class="ctverec"></i>Zakázka přijatá</td></tr>
-        <tr><td><a href="#harmonogramy">Harmonogramy a&nbsp;cenové analýzy staveb</a></td><td class="skryt">stavební firmy</td><td class="stav predano"><i class="ctverec"></i>Předáno</td></tr>
-        <tr><td><a href="#hermes">Hermes Agent</a></td><td class="skryt">pro mě</td><td class="stav bezi"><i class="ctverec"></i>Běží přes Telegram</td></tr>
-        <tr><td><a href="#svacina">SVAČINA: hra z&nbsp;jednoho promptu</a></td><td class="skryt">soutěž firmy profiq</td><td class="stav predano"><i class="ctverec"></i>Odevzdáno</td></tr>
-        </tbody>
-      </table>
-      </div>
+    <section class="prehled sluzby" id="sluzby">
+      <h2 class="roztazene">S&nbsp;čím pomůžu</h2>
+      <p class="uvod">Začínám jedním konkrétním procesem, na kterém je výsledek vidět. U&nbsp;každé služby je odkaz na projekt nebo postup, který ji dokládá.</p>
+      <ol class="sluzby-seznam">
+        <li><b>Konzultace: kde vám AI ušetří čas</b><span>Projdeme spolu, kde se u&nbsp;vás dělá ruční práce pořád dokola. Navrhnu, co z&nbsp;ní jde svěřit AI, jak by řešení vypadalo a&nbsp;podle čeho poznáte, že se vyplatilo.</span><small>Ukázka: <a href="#metoda">postup pro každý projekt</a></small></li>
+        <li><b>Zaškolení a&nbsp;mentoring v&nbsp;Claude Code</b><span>Ukážu vám a&nbsp;týmu, jak Claude Code zadávat práci, jak si postavit pracovní prostor se skilly a&nbsp;jak nastavit pojistky, aby nic neodešlo ven bez kontroly.</span><small>Ukázka: <a href="#metoda">můj pracovní prostor a&nbsp;pojistky</a></small></li>
+        <li><b>Automatizace a&nbsp;AI agenti na míru</b><span>Postavím nástroj nebo agenta, který opakovanou práci připraví za vás: příspěvky, harmonogramy, přehledy nebo odpovědi zákazníkům. Co jde ven, schvaluje člověk.</span><small>Ukázka: <a href="#agent">agent na posty</a> · <a href="#harmonogramy">harmonogramy staveb</a></small></li>
+        <li><b>Napojení firemních nástrojů na Clauda</b><span>Přes MCP propojím Clauda s&nbsp;nástroji, které už používáte, třeba s&nbsp;CRM, Notionem nebo databází. Lidé se na data ptají v&nbsp;chatu a&nbsp;vidí jen to, k&nbsp;čemu mají oprávnění.</span><small>Ukázka: <a href="#obsah">DaVinci Resolve přes MCP</a> · <a href="#dilna">Blender přes MCP</a></small></li>
+      </ol>
     </section>
   </div>
 </header>
 
 <main>
   <div class="vnitr">
+  <section class="prehled prehled-projekty" id="projekty">
+    <h2 class="roztazene">Projekty</h2>
+    <p class="uvod">Projektů mám víc, tohle je deset nejzajímavějších. Postup, který za nimi stojí, je popsaný níž v&nbsp;části <a href="#metoda">Jak pracuju</a>.</p>
+    <p class="stitek">Přehled</p>
+    <div class="tab-obal">
+    <table>
+    <thead><tr><th>Projekt</th><th class="skryt">Pro koho</th><th>Stav</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#agent">AI agent na posty pro tiskárnu</a></td><td class="skryt">rodinná tiskárna, Praha</td><td class="stav bezi"><i class="ctverec"></i>Běží naostro</td></tr>
+      <tr><td><a href="#tuk">Ťuk: domácí deník přes NFC</a></td><td class="skryt">domácnost</td><td class="stav bezi"><i class="ctverec"></i>Používáme doma</td></tr>
+      <tr><td><a href="#linka">Linka na weby s&nbsp;nezávislým kritikem</a></td><td class="skryt">vlastní projekt</td><td class="stav prubezne"><i class="ctverec"></i>Ve vývoji</td></tr>
+      <tr><td><a href="#obsah">Sociální sítě pro tiskárnu a&nbsp;areál</a></td><td class="skryt">tiskárna, areál s&nbsp;pronájmy</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
+      <tr><td><a href="#dilna">3D modely pro šperky a&nbsp;3D tisk</a></td><td class="skryt">šperky, reklamní předměty</td><td class="stav prubezne"><i class="ctverec"></i>Zakázky</td></tr>
+      <tr><td><a href="#atrostars">Web šperkařské značky atrostars</a></td><td class="skryt">značka stříbrných šperků</td><td class="stav bezi"><i class="ctverec"></i>Běží</td></tr>
+      <tr><td><a href="#jihokamen">Web kamenictví Jihokámen</a></td><td class="skryt">kamenictví, Písek</td><td class="stav prubezne"><i class="ctverec"></i>Zakázka přijatá</td></tr>
+      <tr><td><a href="#harmonogramy">Harmonogramy a&nbsp;cenové analýzy staveb</a></td><td class="skryt">stavební firmy</td><td class="stav predano"><i class="ctverec"></i>Předáno</td></tr>
+      <tr><td><a href="#hermes">Hermes Agent</a></td><td class="skryt">pro mě</td><td class="stav bezi"><i class="ctverec"></i>Běží přes Telegram</td></tr>
+      <tr><td><a href="#svacina">SVAČINA: hra z&nbsp;jednoho promptu</a></td><td class="skryt">soutěž firmy profiq</td><td class="stav predano"><i class="ctverec"></i>Odevzdáno</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
   <article class="projekt" id="agent">
     <header class="p-hlava">
       <p class="p-stav bezi"><i class="ctverec"></i>Běží naostro</p>
@@ -541,7 +564,7 @@
       </div>
       <p class="kontakty">
         <a href="mailto:matyaspribyll@seznam.cz">matyaspribyll@seznam.cz</a>
-        <span class="cv-odkaz"><a class="cv-tlacitko" href="cv/matyas-pribyl-cv-cz.pdf"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>Otevřít životopis<small>PDF</small></a><a class="cv-jazyk" href="cv/matyas-pribyl-cv-en.pdf" lang="en">English version</a></span>
+        <span><a href="https://www.linkedin.com/in/matyas-pribyl/">LinkedIn</a></span>
         <span>Praha</span>
       </p>
     </div>
